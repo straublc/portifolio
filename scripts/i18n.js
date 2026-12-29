@@ -33,8 +33,10 @@ const translations = {
 
     'traj.label':             'Trajetória',
     'traj.title':             'Minha história.',
+    'traj.fadami.role':       'QA Júnior',
+    'traj.fadami.body':       'Fábrica de software especializada em sistemas para concessionárias de rodovias. Executo testes, identifico e reporto bugs e valido fluxos das entregas.',
     'traj.elera.role':        'Analista de QA Júnior',
-    'traj.elera.body':        'Consultoria Salesforce que conecta dados e inteligência artificial aos processos de negócio. Atuo na garantia de qualidade das entregas, com planejamento e execução de testes, reporte de bugs e validação de fluxos.',
+    'traj.elera.body':        'Consultoria Salesforce que conecta dados e inteligência artificial aos processos de negócio. Atuei na garantia de qualidade das entregas, com planejamento e execução de testes manuais e automatizados com Playwright, reporte de bugs e validação de fluxos.',
     'traj.inevent.role':      'QA Júnior',
     'traj.inevent.body':      'Plataforma global de gestão de eventos. Executei testes manuais, identifiquei e reportei bugs, validei fluxos e apoiei o time de desenvolvimento na qualidade das entregas.',
     'traj.interligados.role': 'QA e apoio ao Front-end',
@@ -116,8 +118,10 @@ const translations = {
 
     'traj.label':             'Journey',
     'traj.title':             'My story.',
+    'traj.fadami.role':       'Junior QA',
+    'traj.fadami.body':       'Software company specialized in systems for highway concessionaires. I run tests, find and report bugs and validate delivery flows.',
     'traj.elera.role':        'Junior QA Analyst',
-    'traj.elera.body':        'Salesforce consultancy that connects data and artificial intelligence to business processes. I work on delivery quality, planning and running tests, reporting bugs and validating flows.',
+    'traj.elera.body':        'Salesforce consultancy that connects data and artificial intelligence to business processes. I worked on delivery quality, planning and running manual and automated tests with Playwright, reporting bugs and validating flows.',
     'traj.inevent.role':      'Junior QA',
     'traj.inevent.body':      'Global event management platform. I ran manual tests, found and reported bugs, validated flows and supported the development team on delivery quality.',
     'traj.interligados.role': 'QA and Front-end support',
@@ -199,8 +203,10 @@ const translations = {
 
     'traj.label':             'Trayectoria',
     'traj.title':             'Mi historia.',
+    'traj.fadami.role':       'QA Junior',
+    'traj.fadami.body':       'Fábrica de software especializada en sistemas para concesionarias de carreteras. Ejecuto pruebas, identifico y reporto bugs y valido flujos de las entregas.',
     'traj.elera.role':        'Analista de QA Junior',
-    'traj.elera.body':        'Consultora Salesforce que conecta datos e inteligencia artificial a los procesos de negocio. Trabajo en la calidad de las entregas, con planificación y ejecución de pruebas, reporte de bugs y validación de flujos.',
+    'traj.elera.body':        'Consultora Salesforce que conecta datos e inteligencia artificial a los procesos de negocio. Trabajé en la calidad de las entregas, con planificación y ejecución de pruebas manuales y automatizadas con Playwright, reporte de bugs y validación de flujos.',
     'traj.inevent.role':      'QA Junior',
     'traj.inevent.body':      'Plataforma global de gestión de eventos. Ejecuté pruebas manuales, identifiqué y reporté bugs, validé flujos y apoyé al equipo de desarrollo en la calidad de las entregas.',
     'traj.interligados.role': 'QA y apoyo Front-end',
@@ -297,6 +303,8 @@ function applyTranslations(lang, persist = true) {
   if (persist) {
     try { localStorage.setItem('lang', lang); } catch {}
   }
+
+  window.hyphenateTimeline?.();
 }
 
 document.querySelectorAll('[data-lang]').forEach(btn => {

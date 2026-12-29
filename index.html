@@ -719,6 +719,9 @@ ul { list-style: none; }
 .timeline__body {
   padding: 0 20px 20px calc(20px + 52px + 16px);
   color: var(--text-2);
+  text-align: justify;
+  text-align-last: left;
+  hyphens: manual;
 }
 
 @media (max-width: 479px) {
@@ -1142,6 +1145,18 @@ ul { list-style: none; }
         <div class="timeline reveal">
           <details class="timeline__item" open>
             <summary>
+              <img class="timeline__logo" src="assets/img/fadami.webp" width="168" height="168" alt="" loading="lazy" />
+              <span class="timeline__head">
+                <span class="timeline__name">Fadami</span>
+                <span class="timeline__role" data-i18n="traj.fadami.role">QA Júnior</span>
+              </span>
+              <svg class="icon timeline__chevron" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </summary>
+            <p class="timeline__body" data-i18n="traj.fadami.body">Fábrica de software especializada em sistemas para concessionárias de rodovias. Executo testes, identifico e reporto bugs e valido fluxos das entregas.</p>
+          </details>
+
+          <details class="timeline__item">
+            <summary>
               <img class="timeline__logo" src="assets/img/elera.webp" width="168" height="168" alt="" loading="lazy" />
               <span class="timeline__head">
                 <span class="timeline__name">Elera</span>
@@ -1149,7 +1164,7 @@ ul { list-style: none; }
               </span>
               <svg class="icon timeline__chevron" aria-hidden="true"><use href="#i-chevron-right" /></svg>
             </summary>
-            <p class="timeline__body" data-i18n="traj.elera.body">Consultoria Salesforce que conecta dados e inteligência artificial aos processos de negócio. Atuo na garantia de qualidade das entregas, com planejamento e execução de testes, reporte de bugs e validação de fluxos.</p>
+            <p class="timeline__body" data-i18n="traj.elera.body">Consultoria Salesforce que conecta dados e inteligência artificial aos processos de negócio. Atuei na garantia de qualidade das entregas, com planejamento e execução de testes manuais e automatizados com Playwright, reporte de bugs e validação de fluxos.</p>
           </details>
 
           <details class="timeline__item">

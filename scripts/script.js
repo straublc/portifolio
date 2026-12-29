@@ -41,6 +41,62 @@ desktop.addEventListener('change', syncLayout);
 syncLayout();
 
 // ============================================
+// HÍFEN NOS CARDS DA TRAJETÓRIA
+// Evita vãos grandes no texto justificado.
+// ============================================
+const timelineVowel = /[aeiouáéíóúâêôãõàüy]/i;
+const timelineDigraphs = new Set(['ch', 'lh', 'nh', 'rr', 'ss', 'qu', 'gu', 'th', 'sh', 'ph', 'ck']);
+
+function hyphenateTimelineWord(raw, lang) {
+  const match = raw.match(/^([^A-Za-zÀ-ÿ]*)(.*?)([^A-Za-zÀ-ÿ]*)$/);
+  if (!match) return raw;
+
+  const [, pre, word, post] = match;
+  if (word.length < 8 || word === word.toUpperCase() || /[A-ZÁÉÍÓÚ]/.test(word.slice(1))) return raw;
+
+  const chars = [...word];
+  const english = lang.startsWith('en');
+  let out = '';
+
+  for (let i = 0; i < chars.length; i++) {
+    out += chars[i];
+    const left = i + 1;
+    const right = chars.length - left;
+    if (left < 3 || right < 3 || i + 1 >= chars.length) continue;
+
+    const pair = (chars[i] + chars[i + 1]).toLowerCase();
+    const nextPair = (chars[i + 1] + (chars[i + 2] || '')).toLowerCase();
+    if (timelineDigraphs.has(pair) || timelineDigraphs.has(nextPair)) continue;
+
+    const vcv = timelineVowel.test(chars[i]) && !timelineVowel.test(chars[i + 1]) && chars[i + 2] && timelineVowel.test(chars[i + 2]);
+    const vccv = !english
+      && !timelineVowel.test(chars[i])
+      && !timelineVowel.test(chars[i + 1])
+      && i > 0
+      && timelineVowel.test(chars[i - 1])
+      && chars[i + 2]
+      && timelineVowel.test(chars[i + 2]);
+
+    if (vcv || vccv) out += '\u00ad';
+  }
+
+  return pre + out + post;
+}
+
+function hyphenateTimeline() {
+  const lang = document.documentElement.lang || 'pt-br';
+  document.querySelectorAll('.timeline__body').forEach(el => {
+    const clean = el.textContent.replace(/\u00ad/g, '');
+    el.textContent = clean.split(/(\s+)/).map(part => (
+      /^\s+$/.test(part) ? part : hyphenateTimelineWord(part, lang)
+    )).join('');
+  });
+}
+
+window.hyphenateTimeline = hyphenateTimeline;
+hyphenateTimeline();
+
+// ============================================
 // TEMA CLARO / ESCURO
 // ============================================
 const root        = document.documentElement;
